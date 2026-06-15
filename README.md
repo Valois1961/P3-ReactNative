@@ -1,0 +1,1 @@
+Projeto desenvolvido para a materia React Native, criamos um clone do Instagram chamado SerraGram assim como fizemos em Reactive, aqui se chama p3 e no React era p2, como no React as fotos co clone e do clonado esttao em Assets
