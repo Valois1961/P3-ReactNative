@@ -63,7 +63,7 @@ export default function App() {
 
       <TextInput
         style={styles.input}
-        placeholder="Digite seu nome de usuário"
+        placeholder="Digite seue-mail, telefone ou usuário"
         textAlign="center"
         value={email}
         onChangeText={(texto) => {
