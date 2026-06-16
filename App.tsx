@@ -32,7 +32,12 @@ export default function App() {
   }
 
   function esqueceuSenha() {
-    setMensagem('Verifique seu e-mail para redefini-la.');
+    if (email === '') {
+      setMensagem('Informe seu e-mail para redefinir a senha.');
+      return;
+    }
+
+    setMensagem('Verifique seu e-mail para redefinir sua senha.');
     limpar();
   }
 
@@ -57,4 +62,61 @@ export default function App() {
       <Text>E-mail, telefone ou usuário</Text>
 
       <TextInput
-       
+        style={styles.input}
+        placeholder="Digite seu nome de usuário"
+        textAlign="center"
+        value={email}
+        onChangeText={(texto) => {
+          setEmail(texto);
+          setMensagem('');
+        }}
+      />
+
+      <Text>Senha</Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="Digite sua senha"
+        secureTextEntry
+        value={senha}
+        onChangeText={(texto) => {
+          setSenha(texto);
+          setMensagem('');
+        }}
+      />
+
+      <Button
+        title="Entrar"
+        onPress={entrar}
+      />
+
+      <Text style={styles.mensagem}>
+        {mensagem}
+      </Text>
+
+      <View
+        style={{
+          borderBottomColor: 'gray',
+          borderBottomWidth: 1,
+          width: 300,
+          marginTop: 30,
+          marginBottom: 20,
+        }}
+      />
+
+      <Pressable onPress={esqueceuSenha}>
+        <Text style={styles.link}>
+          Esqueceu a senha?
+        </Text>
+      </Pressable>
+
+      <Pressable onPress={cadastrar}>
+        <Text style={styles.link}>
+          Quer se cadastrar?
+        </Text>
+      </Pressable>
+
+      <StatusBar style="auto" />
+    </View>
+  );
+}
